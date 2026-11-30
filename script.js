@@ -1,4 +1,29 @@
 //=================================
+// SECTION TITLE SCROLL REVEAL
+//=================================
+const sectionTitles = document.querySelectorAll(".section-title");
+
+if ("IntersectionObserver" in window){
+  const titleObserver = new IntersectionObserver(
+    (entries, observer) =>{
+    entries.forEach((entry) => {
+      if(entry.isIntersecting){
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  {
+    threshold: 0.25,
+    rootMargin: "0px 0px -40px 0px",
+  }
+);
+  sectionTitles.forEach((title) => titleObserver.observe(title));
+} else {
+  sectionTitles.forEach((title) => title.classList.add("visible"));
+}
+
+//=================================
 // HEADER AND SETTING PANEL
 //=================================
 const menuToggle = document.getElementById("menu-toggle");
@@ -117,9 +142,9 @@ const translations = {
     aboutIntro:`
     I'm a Junior Full-Stack Developer with a background in visual arts
               and a passion for creating elegant, accessible and user-focused
-              digital experiences. My Journey combines creativity,
+              digital experiences. My journey combines creativity,
               problem-solving and a growing technical skill set in web
-              development and IT Support.`,
+              development and IT support.`,
     aboutReadMore:"Read More",
     aboutParagraph1:`
     After completing my Full-Stack Web Development training at
@@ -144,61 +169,86 @@ const translations = {
  
 
     // projects section
+    // * incoming issue
+    incomingIssueLabel: "Incoming Issue",
+    projectTitle7:  "Japanese Restaurant",
+    incomingComingSoon: "Coming Soon",
+    incomingFigmaLink: "View Figma Concept",
+
     projectsTitle: "Projects",
     // * issue #6
     projectIssueLabel6: "Issue #06",
-    projectTitle6: "Developer Portfolio",
+    projectTitle6: "Portfolio",
     projectStack6: "HTML • CSS • JavaScript",
     projectExpandedTitle6: "Developer Portfolio",
-    projectDescription6: "Personal portfolio built from scratch using semantic HTML, modern CSS and vanilla JavaScript.",
+    projectDescription6: "A responsive personal portfolio built from scratch using semantic HTML, modern CSS and vanilla JavaScript, featuring multilingual content, theme switching and interactive UI components.",
     projectChallenges: "Challenges & solutions",
-    projectChallengesParagraph6: " Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque tempore modi repudiandae placeat eum repellendus?",
+    projectChallengesParagraph6: "Building the portfolio without a framework required careful management of responsive layout, animations and interactive components. I also implemented multilingual content and light/dark theme switching using JavaScript and local storage.",
     liveDemo: "Live Demo",
-
+    metaStatusLabel: "Status",
+    metaRoleLabel: "Role",
+    metaStackLabel: "Tech Stack",
+    projectStatus6: "Completed",
+    projectRole6: "Frontend Development",
 
     // * issue #5
     projectIssueLabel5: "Issue #05",
-    projectTitle5: "",
-    projectStack5: "",
-    projectExpandedTitle5: "",
-    projectDescription5: "",
-    projectChallengesParagraph5: "",
+    projectTitle5: "Adoption Platform",
+    projectStack5: "PHP • CSS • MySQL • Bootstrap • Session-Management",
+    projectExpandedTitle5: "Animal Adoption Platform",
+    projectDescription5: "A web application for managing animal adoption data, with PHP backend, MySQL database and responsive Bootstrap interface.",
+    projectChallengesParagraph5: "The project required connecting the PHP application to a relational database and implementing dynamic data management. I also worked with sessions, CRUD functionality and responsive Bootstrap components.",
+    projectStatus5: "Completed",
+    projectRole5: "Full-Stack Development",
+
 
     
     // * issue #4
     projectIssueLabel4: "Issue #04",
-    projectTitle4: "",
-    projectStack4: "",
-    projectExpandedTitle4: "",
-    projectDescription4: "",
-    projectChallengesParagraph4: "",
+    projectTitle4: "E-Commerce",
+    projectStack4: "HTML • CSS • TypeScript • Angular • Bootstrap",
+    projectExpandedTitle4: "Famazon- Webshop SPA",
+    projectDescription4: "A single-page webshop developed with Angular and TypeScript, featuring dynamic product browsing, client-side routingand a responsive Bootstrap interface.",
+    projectChallengesParagraph4: "The main challange was building a dynamic single-page application with Angular while managing navigation and reusable components. Typescript and Angular routing were used to structure the applicaiton and provide a smooth user experience.",
+    projectStatus4: "Completed",
+    projectRole4: "Frontend Development",
+
 
     
     // * issue #3
     projectIssueLabel3: "Issue #03",
-    projectTitle3: "",
-    projectStack3: "",
-    projectExpandedTitle3: "",
-    projectDescription3: "",
-    projectChallengesParagraph3: "",
+    projectTitle3: "Media Library",
+    projectStack3: "PHP • MySQL • HTML • CSS • Bootstrap",
+    projectExpandedTitle3: "Library - Full Stack Media Management",
+    projectDescription3: "A full-stack media management application with PHP and MySQL for managing and displaying library content, including search, detail views and CRUD functionality.",
+    projectChallengesParagraph3: "The project involeved designing relational database structures, connecting the PHP backend to MySQL and implementing dynamic queries and CRUD functionality. I also developed detail pages and search functionality for managing media data.",
+    projectStatus3: "Completed",
+    projectRole3: "Full-Stack Development",
+
 
     
     // * issue #2
     projectIssueLabel2: "Issue #02",
-    projectTitle2: "",
-    projectStack2: "",
-    projectExpandedTitle2: "",
-    projectDescription2: "",
-    projectChallengesParagraph2: "",
+    projectTitle2: "Event Manager",
+    projectStack2: "PHP • Symfony • Twig • JavaScript • CSS",
+    projectExpandedTitle2: "Event Management",
+    projectDescription2: "A responsive event management applicaton built with Symfony, featuring CRUD functionality for events, database integration and filtering by event type through URL parameters.",
+    projectChallengesParagraph2: "Implementing CRUD operations and connecting the Symfony application to the database required careful handling of forms, routes and entity data. I also implemented event-type filtering using URL parameters to make the filtering state sharable.",
+    projectStatus2: "Completed",
+    projectRole2: "Full-Stack Development",
+
 
     
     // * issue #1
     projectIssueLabel1: "Issue #01",
-    projectTitle1: "",
+    projectTitle1: "Lorem ipsum dolor",
     projectStack1: "",
     projectExpandedTitle1: "",
     projectDescription1: "",
     projectChallengesParagraph1: "",
+    projectStatus1: "Completed",
+    projectRole1: "Frontend Development",
+
 
     // skills section
     skillsTitle: "Skills",
@@ -216,7 +266,7 @@ const translations = {
 
     // footer
     footerRights:"© 2026 Maria Misa Owusu. All rights reserved.",
-    backToTop: "Back to top",
+    
 
   },
 
@@ -260,60 +310,84 @@ const translations = {
 
     // projects section
     projectsTitle: "Projekte",
+
+    // * incoming issue
+    incomingIssueLabel: "Kommende Ausgabe",
+    projectTitle7:  "Japanisches Restaurant Web-App",
+    incomingComingSoon: "Demnächst",
+    incomingFigmaLink: "Figma-Konzept ansehen",
+    
+    
     // * issue #6
     projectIssueLabel6: "Ausgabe Nr. 06",
-    projectTitle6: "",
+    projectTitle6: "Portfolio",
     projectStack6: "HTML • CSS • JavaScript",
     projectExpandedTitle6: "Developer Portfolio",
-    projectDescription6: "",
+    projectDescription6: "Ein responsives persönliches Portfolio, das mit semantischem HTML, modernem CSS und Vanilla JavaScript von Grund auf entwickelt wurde. Es bietet mehrsprachige Inhalte, einen Hell-/Dunkelmodus und interaktive UI-Komponenten.",
     projectChallenges: "Herausforderungen & Lösungen",
-    projectChallengesParagraph6: "",
+    projectChallengesParagraph6: "Die Entwicklung ohne Framework erforderte eine sorgfältige Umsetzung responsiver Layouts, Animationen und interaktiver Komponenten. Zusätzlich wurden mehrsprachige Inhalte sowie ein Hell-/Dunkelmodus mit JavaScript und localStorage implementiert.",
     liveDemo: "Live-Demo",
+    metaStatusLabel: "Status",
+    metaRoleLabel: "Rolle",
+    metaStackLabel: "Tech-Stack",
+    projectStatus6: "Abgeschlossen",
+    projectRole6: "Frontend-Entwicklung",
+
 
 
     // * issue #5
     projectIssueLabel5: "Ausgabe Nr. 05",
-    projectTitle5: "",
-    projectStack5: "",
-    projectExpandedTitle5: "",
-    projectDescription5: "",
-    projectChallengesParagraph5: "",
+    projectTitle5: "Adoptionsplattform",
+    projectStack5: "PHP • CSS • MySQL • Bootstrap • Session-Management",
+    projectExpandedTitle5: "Tiervermittlungsplattform",
+    projectDescription5: "Eine Webanwendung zur Verwaltung von Tiervermittlungsdaten mit einem PHP-Backend, einer MySQL-Datenbank und einer responsiven Benutzeroberfläche mit Bootstrap.",
+    projectChallengesParagraph5: "Die Umsetzung erforderte die Anbindung der PHP-Anwendung an eine relationale Datenbank und die dynamische Verwaltung von Daten. Zusätzlich wurden Sessions, CRUD-Funktionalitäten und responsive Bootstrap-Komponenten eingesetzt.",
+    projectStatus5: "Abgeschlossen",
+    projectRole5: "Full-Stack-Entwicklung",
 
     
     // * issue #4
     projectIssueLabel4: "Ausgabe Nr. 04",
-    projectTitle4: "",
-    projectStack4: "",
-    projectExpandedTitle4: "",
-    projectDescription4: "",
-    projectChallengesParagraph4: "",
+    projectTitle4: "E-Commerce",
+    projectStack4: "HTML • CSS • TypeScript • Angular • Bootstrap",
+    projectExpandedTitle4: "Famazon- Webshop SPA",
+    projectDescription4: "Ein Single Page Webshop, entwickelt mit Angular und TypeScript, mit dynamischer Produktanzeige, clientseitigem Routing und einer responsiven Benutzeroberfläche mit Bootstrap.",
+    projectChallengesParagraph4: "Die größte Herausforderung bestand darin, eine dynamische Single-Page-Anwendung mit Angular zu entwickeln und dabei Navigation und wiederverwendbare Komponenten zu verwalten. TypeScript und Angular Routing wurden eingesetzt, um die Anwendung strukturiert aufzubauen und eine flüssige Benutzerfahrung zu  ermöglichen.",
+    projectStatus4: "Abgeschlossen",
+    projectRole4: "Frontend-Entwicklung",
 
     
     // * issue #3
     projectIssueLabel3: "Ausgabe Nr. 03",
-    projectTitle3: "",
-    projectStack3: "",
-    projectExpandedTitle3: "",
-    projectDescription3: "",
-    projectChallengesParagraph3: "",
+    projectTitle3: "Medienbibliothek",
+    projectStack3: "PHP • MySQL • HTML • CSS • Bootstrap",
+    projectExpandedTitle3: "Bibliothek - Full-Stack-Medienverwaltung",
+    projectDescription3: "Eine Full-Stack-Anwendung zur Verwaltung und Anzeige von Bibliotheksinhalten mit PHP und MySQL. Sie umfasst unter anderem Suchfunktionen, Detailseiten und CRUD-Funktionlitäten. ",
+    projectChallengesParagraph3: "Zu den Herausforderungen gehörten die  Modellierung der relationalen Datenbank die Anbindung des PHP-Backends an MySQL sowie die Umsetzung dynamischer Abfragen und CRUD-Funktionalitäten. Zusätzlich wurden Detailseiten und Suchfunktionen für die Verwaltung der Mediendaten entwickelt.",
+    projectStatus3: "Abgeschlossen",
+    projectRole3: "Full-Stack-Entwicklung",
 
     
     // * issue #2
     projectIssueLabel2: "Ausgabe Nr. 02",
-    projectTitle2: "",
-    projectStack2: "",
-    projectExpandedTitle2: "",
-    projectDescription2: "",
-    projectChallengesParagraph2: "",
+    projectTitle2: "Event-Verwaltung",
+    projectStack2: "PHP • Symfony • Twig • JavaScript • CSS",
+    projectExpandedTitle2: "Event-Management-Anwendung",
+    projectDescription2: "Eine responsive Event-Management-Anwendung, entwickelt mit Symfony.Sie bietet CRUD-Funktionalität zum Erstellen, Anzeigen, Bearbeiten und Löschen von Veranstaltungen sowie eine Datenbankanbindung und Filterung nach Veranstaltungtyp über URL-Parameter.",
+    projectChallengesParagraph2: "Die Implementierung der CRUD-Funktionalitäten und die Anbindung der Anwendung an die Datenbank erforderten eine sorgfältige Verarbeitung von Formularen, Routen und Entitätsdaten. Zusätzlich wurde eine Filterung nach Veranstaltungtyp über URL-Parameter umgesetzt, sodass der ausgewählte Filter über die URL teilbar ist.",
+    projectStatus2: "Abgeschlossen",
+    projectRole2: "",
 
     
     // * issue #1
     projectIssueLabel1: "Ausgabe Nr. 01",
-    projectTitle1: "",
+    projectTitle1: "Lorem ipsum dolor",
     projectStack1: "",
     projectExpandedTitle1: "",
     projectDescription1: "",
     projectChallengesParagraph1: "",
+    projectStatus1: "Abgeschlossen",
+    projectRole1: "",
 
     // skills section
     skillsTitle: "Fähigkeiten",
@@ -331,7 +405,7 @@ const translations = {
 
     // footer
     footerRights:"© 2026 Maria Misa Owusu. Alle Rechte vorbehalten.",
-    backToTop: "↑ Nach oben",
+   
   },
 
   it: {
@@ -373,60 +447,84 @@ const translations = {
 
     // projects section
     projectsTitle: "Progetti",
+
+    // * incoming issue
+    incomingIssueLabel: "Edizione in arrivo",
+    projectTitle7:  "App Web Ristorante Giapponese",
+    incomingComingSoon: "Prossimamente",
+    incomingFigmaLink: "Vedi il concept su Figma",
+
+
     // * issue #6
     projectIssueLabel6: "Edizione n. 06",
-    projectTitle6: "",
+    projectTitle6: "Portfolio",
     projectStack6: "HTML • CSS • JavaScript",
     projectExpandedTitle6: "Developer Portfolio",
-    projectDescription6: "",
+    projectDescription6: "Un portfolio personale responsive sviluppato da zero con HTML semantico, CSS moderno e JavaScript vanilla, con contenuti multilingue, modalità chiara/ scura e componenti UI interattivi.",
     projectChallenges: "Sfide e soluzioni",
-    projectChallengesParagraph6: "",
+    projectChallengesParagraph6: "Lo sviluppo senza framework ha richiesto un'attenta gestione dei layout responsive, delle animazioni e dei componenti interrativi. Ho inoltre implementato i contenuti multilingue e la modalità chiara/ scura utilizzando JavaScript e localStorage.",
     liveDemo: "Demo live",
+    metaStatusLabel: "Stato",
+    metaRoleLabel: "Ruolo",
+    metaStackLabel: "Stack tecnologico",
+    projectStatus6: "Completato",
+    projectRole6: "Sviluppo Frontend",
+
 
 
     // * issue #5
     projectIssueLabel5: "Edizione n. 05",
-    projectTitle5: "",
-    projectStack5: "",
-    projectExpandedTitle5: "",
-    projectDescription5: "",
-    projectChallengesParagraph5: "",
+    projectTitle5: "Piattaforma Adozioni",
+    projectStack5: "PHP • CSS • MySQL • Bootstrap • Gestione delle sessioni",
+    projectExpandedTitle5: "Piattaforma per l'adozione di animali",
+    projectDescription5: "Un'applicazione web per la gestione dei dati relativi all'adozione di animali, con backend PHP, database MySQL e un'interfaccia responsive realizzata con Bootstrap.",
+    projectChallengesParagraph5: "Il progetto ha richiesto il collegamento dell'applicazione PHP a un database relazionale e la gestione dinamica dei dati. Ho inoltre lavorato con sessioni, funzionalità CRUD e componenti responsive di Bootstrap.",
+    projectStatus5: "Completato",
+    projectRole5: "Sviluppo Full-Stack",
 
     
     // * issue #4
     projectIssueLabel4: "Edizione n. 04",
-    projectTitle4: "",
-    projectStack4: "",
-    projectExpandedTitle4: "",
-    projectDescription4: "",
-    projectChallengesParagraph4: "",
+    projectTitle4: "E-Commerce",
+    projectStack4: "HTML • CSS • TypeScript • Angular • Bootstrap",
+    projectExpandedTitle4: "Famazon - Webshop SPA",
+    projectDescription4: "Un webshop Single-Page sviluppato con Angular e TypeScript, con visualizzazione dinamica dei prodotti, routing lato client e un'interfaccia responsive realizzata con Bootstrap.",
+    projectChallengesParagraph4: "La sfida principale è stata sviluppare un'applicazione Single-Page dinamica con Angular, gestendo la navigazione e i componenti riutilizzabili. Ho untilizzato TypeScript e Angular Routing per strutturare l'applicazione e offrire un'esperienza utente fluida.",
+    projectStatus4: "Completato",
+    projectRole4: "Sviluppo Frontend",
 
     
     // * issue #3
     projectIssueLabel3: "Edizione n. 03",
-    projectTitle3: "",
-    projectStack3: "",
-    projectExpandedTitle3: "",
-    projectDescription3: "",
-    projectChallengesParagraph3: "",
+    projectTitle3: "Libreria Multimediale",
+    projectStack3: "PHP • MySQL • HTML • CSS • Bootstrap",
+    projectExpandedTitle3: "Biblioteca - Gestione Full-Stack dei contenuti multimediali",
+    projectDescription3: "Un'applicazione Full-Stack sviluppata con PHP e MySQL per la gestione e la visualizzazione dei contenuti di una biblioteca, con funzionalità di ricerca, pagine di dettaglio e operazioni CRUD.",
+    projectChallengesParagraph3: "Il progetto ha richiesto la progettazione di una struttura di database relazionale, il collegamento del backend PHP e MySQL e l'implementazione di query dinamiche e funzionalità CRUD. Ho inoltre sviluppato pagine di dettaglio e funzionalità di ricerca per la gestione dei dati multimediali.",
+    projectStatus3: "Completato",
+    projectRole3: "Sviluppo Full-Stack",
 
     
     // * issue #2
     projectIssueLabel2: "Edizione n. 02",
-    projectTitle2: "",
-    projectStack2: "",
-    projectExpandedTitle2: "",
-    projectDescription2: "",
-    projectChallengesParagraph2: "",
+    projectTitle2: "Gestione Eventi",
+    projectStack2: "PHP • Symfony • Twig • JavaScript • CSS",
+    projectExpandedTitle2: "Applicazione per la gestione degli eventi",
+    projectDescription2: "Un'applicazione responsive per la gestione di eventi, sviluppata con Symfony. Offre funzionalità CRUD per creare, visualizzare, modificare ed eliminare eventi, oltre all'integrazione con un database e al filteraggio per tipologia di eventi tramite parametri URL.",
+    projectChallengesParagraph2: "L'implementazione delle funzionalità  CRUD  e il collegamento dell'applicazione al database hanno richiesto una gestione accurata di form, route e dati delle entità. Ho inoltre implementato il filtraggio per tipologia di evento tramite parametri URL.",
+    projectStatus2: "Completato",
+    projectRole2: "Sviluppo Full-Stack",
 
     
     // * issue #1
     projectIssueLabel1: "Edizione n. 01",
-    projectTitle1: "",
+    projectTitle1: "Lorem ipsum dolor",
     projectStack1: "",
     projectExpandedTitle1: "",
     projectDescription1: "",
     projectChallengesParagraph1: "",
+    projectStatus1: "Completato",
+    projectRole1: "",
 
     // skills section
     skillsTitle: "Competenze",
@@ -444,7 +542,7 @@ const translations = {
 
     // footer
     footerRights:"© 2026 Maria Misa Owusu. Tutti i diritti riservati.",
-    backToTop: "↑ Torna all'inizio",
+   
   },
 };
 
@@ -582,6 +680,10 @@ function closeCard(card) {
 projectPreviews.forEach((preview) => {
   preview.addEventListener("click", () => {
     const card = preview.closest(".project-card");
+
+    if (card.classList.contains("incoming-card")){
+      return;
+    }
     if (card.classList.contains("open")) {
       closeCard(card);
     } else {
@@ -591,6 +693,11 @@ projectPreviews.forEach((preview) => {
 
   preview.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") {
+    const card = preview.closest(".project-card");
+      
+      if (card.classList.contains("incoming-card")){
+      return;
+    }
       event.preventDefault();
       preview.click();
     }
@@ -615,6 +722,32 @@ projectPreviews.forEach((preview) => {
     "afterbegin",
     '<span class= "project-page-extra" aria-hidden="true"></span>',
   );
+});
+
+
+//==============================
+// PROJECT FILTERS
+//==============================
+const filterButtons = document.querySelectorAll(".filter-btn");
+const projectCards = document.querySelectorAll(".project-card");
+
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const filter = button.dataset.filter;
+
+    filterButtons.forEach((btn) => btn.classList.remove("active"));
+    button.classList.add("active");
+
+    projectCards.forEach((card) => {
+      const categories = card.dataset.category || "";
+
+      if(filter == "all" || categories.includes(filter)){
+        card.classList.remove("hidden");
+      } else {
+        card.classList.add("hidden");
+      }
+    });
+  });
 });
 
 //===============================================================
